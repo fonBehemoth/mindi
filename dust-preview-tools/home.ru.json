@@ -209,7 +209,7 @@
   "Case study": "Кейс",
 
   "Agents with company context": "Агенты, которые знают контекст компании",
-  "Connect Dust to 70+ connectors, including Slack, Notion, Google Drive, GitHub, Salesforce, and Zendesk. Give agents the context they need to get work done.": "Подключите MINDI к учётным и рабочим системам компании: 1С, SAP, ERP, WMS, CRM, Битрикс24, amoCRM, МойСклад, почте, хранилищам документов и BI. Дайте агентам контекст, необходимый для работы. Подключаем под заказчика.",
+  "Connect Dust to 70+ connectors, including Slack, Notion, Google Drive, GitHub, Salesforce, and Zendesk. Give agents the context they need to get work done.": "Подключите MINDI к учётным и рабочим системам компании: ERP, MRP, MES, WMS, TMS, SCM, CRM, SRM, POS, HRM, СЭД, BI и другим, а также к почте и хранилищам документов. Дайте агентам контекст, необходимый для работы. Подключаем под заказчика.",
   "Multiplayer AI for cross-functional work": "Многопользовательский ИИ для работы между отделами",
   "Bring people and agents into the same workflow. Dust helps teams coordinate complex work across departments using shared context, reusable skills, connected tools, and human review.": "Объедините людей и агентов в одном рабочем процессе. MINDI помогает командам координировать сложную работу между отделами с помощью общего контекста, повторно используемых навыков, подключённых инструментов и проверки людьми.",
   "Model flexibility": "Локальная модель",
@@ -222,7 +222,7 @@
   "Dust brings your systems, models, and teams together so agents can coordinate complex work across your company. Teams get the flexibility to build and adapt agents, with the security and control enterprise AI requires.": "MINDI объединяет ваши системы, модель работы компании, специалистов и команды, чтобы агенты могли координировать сложную работу и взаимодействовать со всей компанией. Команды получают свободу создавать, обучать и адаптировать агентов, а также безопасность и контроль, которых требует корпоративный ИИ.",
   "See Dust in action": "MINDI в действии",
   "AI that uses your context to do real work": "ИИ, который использует ваш контекст для реальной работы",
-  "Most AI tools can retrieve a message from Slack or a record from your CRM. Dust brings the relevant context together across Slack, CRM, docs, and other company systems, so agents can answer with the full picture and take action.": "Инструменты MINDI находят данные и записи во всех ваших системах: почте, CRM, ERP, WMS, 1С, бухгалтерии, BI и хранилищах документов. MINDI собирает нужный контекст, анализируя данные из документов и систем компании, чтобы агенты отвечали и выполняли задачи с учётом полной картины и действовали по заданным правилам.",
+  "Most AI tools can retrieve a message from Slack or a record from your CRM. Dust brings the relevant context together across Slack, CRM, docs, and other company systems, so agents can answer with the full picture and take action.": "Инструменты MINDI находят данные и записи во всех ваших системах: почте, ERP, CRM, WMS, SCM, HRM, BI, системах документооборота и хранилищах документов. MINDI собирает нужный контекст, анализируя данные из документов и систем компании, чтобы агенты отвечали и выполняли задачи с учётом полной картины и действовали по заданным правилам.",
   "Dust coordinating a Zendesk ticket through classification, CRM update, and reply": "Учётные и аналитические системы компании, подключённые к MINDI",
 
   "Dust is the most impactful software we've adopted since building Clay.": "Здесь будет отзыв клиента.",
