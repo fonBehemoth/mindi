@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MINDI — вариант главной (v2, для просмотра)</title>
+<style>
+@font-face{font-family:"Inter";src:url("../static/fonts/inter-cyrillic-wght-normal.woff2") format("woff2");font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Inter";src:url("../static/fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Manrope";src:url("../static/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");font-weight:200 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";src:url("../static/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{--blue:#0F89F6;--orange:#E8741A;--amber:#E8A23A;--slate:#3F5469;--ink:#26343F;--mist:#EEF2F6;--line:#D9E1E8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.note{background:var(--amber);color:#26343F;font-size:14px;text-align:center;padding:8px 16px}
+.note a{text-decoration:underline;font-weight:600}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:700;font-size:24px;letter-spacing:.04em;color:var(--slate)}
+.logo small{font-weight:500;font-size:12px;letter-spacing:.08em;margin-left:8px;color:var(--slate);opacity:.7}
+.menu{display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--slate)}
+.menu a:hover{color:var(--blue)}
+.btn{display:inline-block;padding:14px 26px;border-radius:10px;font-weight:600;font-size:16px;transition:.2s}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#0b74d0}
+.btn.ghost{border:1.5px solid var(--slate);color:var(--slate)}
+.btn.ghost:hover{background:var(--slate);color:#fff}
+.btn.sm{padding:10px 18px;font-size:15px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+h1,h2,h3{font-family:"Manrope","Inter",sans-serif;color:var(--slate);line-height:1.15;font-weight:700}
+h1{font-size:clamp(36px,5.4vw,62px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.015em;margin-bottom:16px}
+h3{font-size:20px;margin-bottom:8px}
+.lead{font-size:20px;color:#4a5b69;max-width:680px;margin-top:22px}
+section{padding:96px 0}
+.hero{padding:88px 0 72px;background:linear-gradient(180deg,var(--mist),#fff)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.chips{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.chips div{font-size:14px;color:#5b6b78;max-width:170px}
+.chips b{display:block;color:var(--blue);font-size:12px;letter-spacing:.14em;margin-bottom:4px}
+.shot{border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(63,84,105,.18);width:100%;display:block;background:#fff}
+.cap{font-size:14px;color:#5b6b78;margin-top:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.card{border:1px solid var(--line);border-radius:14px;padding:26px;background:#fff}
+.card p{font-size:15.5px;color:#4a5b69}
+.card .n{font-family:"Manrope",sans-serif;font-weight:800;font-size:15px;color:var(--orange);margin-bottom:12px}
+.problem{background:#fff}
+.close{margin-top:36px;font-size:20px;font-weight:600;color:var(--slate)}
+.dark{background:var(--slate);color:#fff}
+.dark h2,.dark h3{color:#fff}
+.dark .lead{color:#d6dfe7}
+.dark .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.dark .card p{color:#d6dfe7}
+.dark .card .n{color:var(--amber)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px;position:relative}
+.sample{margin-top:48px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sample .q,.sample .a{font-size:16px}
+.sample small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;font-weight:600}
+.areas{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px}
+.areas .card{padding:22px}
+.areas h3{font-size:18px}
+.areas ul{list-style:none;margin-top:12px;font-size:14px;color:#5b6b78}
+.areas li{padding:3px 0}
+.areas li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-right:9px;vertical-align:middle}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.logos{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;align-items:center}
+.logos span{display:flex;align-items:center;justify-content:center;height:64px;padding:0 22px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;color:var(--slate);font-size:15px;gap:10px}
+.logos img{height:30px;width:auto}
+.tiny{font-size:14px;color:#5b6b78;margin-top:18px}
+.final{background:linear-gradient(180deg,#fff,var(--mist));text-align:center}
+.final .lead{margin-left:auto;margin-right:auto}
+.final .cta{justify-content:center}
+footer{background:var(--slate);color:#d6dfe7;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:980px){.hero-grid,.two,.sample{grid-template-columns:1fr}.grid4,.steps{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.areas{grid-template-columns:1fr 1fr}.menu{display:none}section{padding:64px 0}}
+@media(max-width:560px){.grid4,.steps,.areas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="note">Это вариант главной «v2» для просмотра. Текущая главная не изменена: <a href="../home/">открыть текущую</a></div>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="./">MINDI<small>by GENRON</small></a>
+  <nav class="menu">
+   <a href="../home/product/">Продукт</a>
+   <a href="../home/security/">Безопасность</a>
+   <a href="../home/pricing/">Тарифы</a>
+   <a href="../home/contact/">Контакты</a>
+  </nav>
+  <a class="btn primary sm" href="../home/contact/">Связаться с нами</a>
+ </div>
+</header>
+
+<!-- 01 HERO -->
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Помощник руководителя</div>
+   <h1>У вашей компании есть данные. MINDI превращает их в ответы и дела.</h1>
+   <p class="lead">Спросите обычными словами: про склад, поставки, продажи, людей, поручения. MINDI соберёт сведения из ваших систем, посчитает и ответит. Работает на локальной модели, на вашей стороне.</p>
+   <div class="cta">
+    <a class="btn primary" href="../home/contact/">Обсудить вашу задачу</a>
+    <a class="btn ghost" href="#how">Как это работает</a>
+   </div>
+   <div class="chips">
+    <div><b>КОНТЕКСТ</b>Знает вашу компанию и её системы</div>
+    <div><b>ДЕЙСТВИЕ</b>Считает, готовит, предлагает</div>
+    <div><b>КОНТРОЛЬ</b>Решение всегда за человеком</div>
+   </div>
+  </div>
+  <div>
+   <img class="shot" src="../static/landing/mindi-shots/chat.jpg" alt="Окно MINDI: вопрос и ответ по данным компании">
+   <div class="cap">Окно программы MINDI.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="problem">
+ <div class="wrap">
+  <div class="eyebrow">Проблема</div>
+  <h2>Данные есть. А работают ли они на вас?</h2>
+  <p class="lead">Чтобы ответить на простой вопрос руководителя, сотрудникам приходится ходить по разным системам и собирать цифры вручную.</p>
+  <div class="grid4">
+   <div class="card"><h3>Разрозненные знания</h3><p>Сведения лежат в учётной системе, почте, документах и чатах, и каждый источник отдельно.</p></div>
+   <div class="card"><h3>Повторяющаяся работа</h3><p>Одни и те же отчёты и справки собираются заново каждую неделю.</p></div>
+   <div class="card"><h3>Разрывы между отделами</h3><p>Задачи передаются вручную, а ответ на вопрос зависит от того, кого спросить.</p></div>
+   <div class="card"><h3>Нет границ доступа</h3><p>Обычные ИИ-сервисы не знают, кому в компании что можно видеть.</p></div>
+  </div>
+  <p class="close">MINDI соединяет всё это в одном месте.</p>
+ </div>
+</section>
+
+<!-- 03 HOW -->
+<section class="dark" id="how">
+ <div class="wrap">
+  <div class="eyebrow" style="color:var(--amber)">Как это работает</div>
+  <h2>От вопроса до готового ответа</h2>
+  <p class="lead">MINDI связывает данные вашей компании, людей и подключённые системы в одну цепочку.</p>
+  <div class="steps">
+   <div class="card"><div class="n">01</div><h3>Понимает</h3><p>Принимает вопрос и определяет, какие сведения для него нужны.</p></div>
+   <div class="card"><div class="n">02</div><h3>Собирает</h3><p>Берёт данные из подключённых систем, документов и справочников. Только то, что разрешено спрашивающему.</p></div>
+   <div class="card"><div class="n">03</div><h3>Считает и отвечает</h3><p>Итоги считаются на стороне сервера, а не «на глаз» языковой модели.</p></div>
+   <div class="card"><div class="n">04</div><h3>Ждёт подтверждения</h3><p>Любая запись в учётную систему делается только после согласия человека.</p></div>
+  </div>
+  <div class="sample">
+   <div class="q"><small>Вопрос руководителя</small>«Какие поручения просрочены и у кого скоро день рождения?»</div>
+   <div class="a"><small>Ответ MINDI</small>Список просроченных поручений с именами исполнителей и ближайшие дни рождения сотрудников, по данным карточек и задач.</div>
+  </div>
+  <p class="tiny" style="color:#b9c6d2">Пример показывает сценарий. Живые ответы в программе зависят от подключённых данных.</p>
+ </div>
+</section>
+
+<!-- 04 AREAS -->
+<section>
+ <div class="wrap">
+  <div class="eyebrow">Где применяется</div>
+  <h2>Один помощник. Много рабочих вопросов.</h2>
+  <p class="lead">MINDI отвечает на вопросы по разным областям работы компании, учитывая роль и права спрашивающего.</p>
+  <div class="areas">
+   <div class="card"><h3>Склад и поставки</h3><ul><li>Остатки</li><li>Поставщики</li><li>Отгрузки</li></ul></div>
+   <div class="card"><h3>Финансы и учёт</h3><ul><li>Обороты</li><li>Суммы с НДС и без</li><li>Сверка данных</li></ul></div>
+   <div class="card"><h3>Продажи</h3><ul><li>Клиенты</li><li>Товары</li><li>Динамика</li></ul></div>
+   <div class="card"><h3>Люди и поручения</h3><ul><li>Структура</li><li>Отпуска, дни рождения</li><li>Задачи и сроки</li></ul></div>
+   <div class="card"><h3>Аналитика</h3><ul><li>Сводки для руководителя</li><li>Отклонения</li><li>Сравнения</li></ul></div>
+  </div>
+  <div style="margin-top:48px" class="two">
+   <div>
+    <img class="shot" src="../static/landing/mindi-shots/hierarchy.jpg" alt="Структура компании в MINDI">
+    <div class="cap">Структура компании определяет, кто что видит.</div>
+   </div>
+   <div>
+    <h2 style="font-size:32px">Свой набор ответов у каждой роли</h2>
+    <p class="lead" style="font-size:18px;margin-top:0">Руководитель видит всю картину, начальник отдела видит свой участок. Помощники MINDI действуют с правами того, кто задал вопрос.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 05 CONNECTED -->
+<section style="background:var(--mist)">
+ <div class="wrap two">
+  <div>
+   <div class="eyebrow">Подключения</div>
+   <h2>Системы, которые у вас уже есть</h2>
+   <p class="lead" style="font-size:18px">MINDI читает данные из учётных систем, CRM и баз данных, не заставляя команду менять привычные инструменты. Список подключений мы расширяем под системы заказчика.</p>
+   <div class="logos">
+    <span><img src="../static/landing/integrations/sap.svg" alt="">SAP</span>
+    <span><img src="../static/landing/integrations/odoo.svg" alt="">Odoo</span>
+    <span><img src="../static/landing/integrations/postgresql.svg" alt="">PostgreSQL</span>
+    <span><img src="../static/landing/integrations/mysql.svg" alt="">MySQL</span>
+   </div>
+   <p class="tiny">Полный перечень см. в разделе «Интеграции».</p>
+  </div>
+  <div>
+   <img class="shot" src="../static/landing/mindi-shots/sales.jpg" alt="Продажи в MINDI">
+   <div class="cap">Данные продаж в программе.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 06 CONTROL -->
+<section>
+ <div class="wrap">
+  <div class="eyebrow">Безопасность и контроль</div>
+  <h2>Интеллект, в котором контроль заложен с самого начала</h2>
+  <p class="lead">Вы получаете помощника, не отдавая контроль над данными и решениями.</p>
+  <div class="grid4">
+   <div class="card"><h3>Локальная модель</h3><p>Языковая модель работает на вашей стороне, на вашем сервере.</p></div>
+   <div class="card"><h3>Права по иерархии</h3><p>Полный доступ только у владельца, у руководителей отделов он ниже, и так по всей структуре.</p></div>
+   <div class="card"><h3>Права спрашивающего</h3><p>Помощник видит ровно столько, сколько видит тот, кто его спросил.</p></div>
+   <div class="card"><h3>Решает человек</h3><p>Записи в учётные системы делаются только после подтверждения.</p></div>
+  </div>
+  <div class="two" style="margin-top:48px">
+   <div>
+    <img class="shot" src="../static/landing/mindi-shots/access.jpg" alt="Настройка прав доступа в MINDI">
+    <div class="cap">Настройка доступа в программе.</div>
+   </div>
+   <div>
+    <a class="btn ghost" href="../home/security/">Подробнее о безопасности</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 07 START -->
+<section style="background:var(--mist)">
+ <div class="wrap">
+  <div class="eyebrow">Внедрение</div>
+  <h2>Начните с одного вопроса. Масштабируйте дальше.</h2>
+  <p class="lead">У каждой компании свои системы и свои вопросы. Мы помогаем выбрать, с чего начать.</p>
+  <div class="grid3">
+   <div class="card"><div class="n">01</div><h3>Выберите задачу</h3><p>Найдите вопросы, на которые сейчас уходит больше всего ручной работы.</p></div>
+   <div class="card"><div class="n">02</div><h3>Подключите данные</h3><p>Подключите нужные системы и задайте права по структуре компании.</p></div>
+   <div class="card"><div class="n">03</div><h3>Расширяйте</h3><p>Добавляйте новые источники и новые вопросы по мере роста доверия.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 08 FINAL -->
+<section class="final">
+ <div class="wrap">
+  <div class="eyebrow">MINDI by GENRON</div>
+  <h2>Расскажите, где в компании уходит время на ручную сборку ответов</h2>
+  <p class="lead">Обсудим вашу задачу и покажем, как её решает MINDI.</p>
+  <div class="cta"><a class="btn primary" href="../home/contact/">Связаться с нами</a></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap"><div>© MINDI · продукт компании GENRON</div><div>Вариант v2 для просмотра</div></div>
+</footer>
+
+</body>
+</html>
